@@ -1,20 +1,24 @@
-import Header from "./Header"
+import Greeting from "./Greeting"
+import NameChangeButton from "./NameChangeButton"
+import getRandomName from "../utils/getRandomName"
 import { useState } from "react"
 
-const namesList = [
-    "Женя", "Вася", "Саша", "Маша", "Марина" 
-]
-
-function getRandomNumber(){
-    return Math.floor(Math.random() * namesList.length)
-}
-
 export default function Container() {
-    const [name, setName] = useState(namesList[getRandomNumber])
+    const [name, setName] = useState(getRandomName())
+    const [isNameChanged, setIsNameChanged] = useState(false)
+
+    function handleClick(){
+        setIsNameChanged(true)
+        setName(getRandomName())
+    }
 
     return(
         <div>
-            <Header />
+            <Greeting 
+                name = {name}
+                isNameChanged={isNameChanged}
+            />
+            <NameChangeButton handleChangeName = {handleClick}/>
         </div>
     )
 }
