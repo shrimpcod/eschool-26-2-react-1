@@ -48,6 +48,12 @@ export default function BookOrder() {
         })
     }
 
+    function handleResetOrder() {
+        setBooks(initialBooks)
+        setDelivery(initialDelivery)
+        setGift(initialGift)
+    }
+
     const booksCount = books.reduce((sum, book) => {
         return sum + book.qty
     }, 0)
@@ -80,6 +86,7 @@ export default function BookOrder() {
                 giftText={gift.giftText}
                 booksCount={booksCount}
                 total={total}
+                onReset={handleResetOrder}
             />
         </div>
     )
