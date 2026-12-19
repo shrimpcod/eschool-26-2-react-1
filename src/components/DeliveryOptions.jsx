@@ -1,32 +1,22 @@
 import "../styles/delivery.css"
 import { point } from "../utils/consts"
 
-export default function DeliveryOptions({ 
-    books, 
-    delivery, 
-    giftWrap, 
-    address,
-    handleSetAddress, 
-    handleSetGiftWrap,
-    handleSetDelivery 
-}) {
+export default function DeliveryOptions({ delivery, onChange}) {
     return(
         <div className="delivery">
             <p>Выберите способ доставки</p>
             <div>
-                <button onClick={() => handleSetDelivery("pickup")}>Самовывоз</button>
-                <button onClick={() => handleSetDelivery("courier")}>Курьер</button>
-                <button onClick={() => handleSetDelivery(null)}>Сбросить</button>
+                <button onClick={() => onChange({ type: "pickup" })}>Самовывоз</button>
+                <button onClick={() => onChange({ type: "courier" })}>Курьер</button>
+                <button onClick={() => onChange({ type: null, address: "", giftWrap: false })}>Сбросить</button>
             </div>
             {
-                delivery === "pickup" ?
+                delivery.type === "pickup" ?
                 <>
                     <p>Способ получений: самовывоз</p>
                     <select 
-                        name="point" 
-                        id="point"
-                        value={address}
-                        onChange={(e) => handleSetAddress(e.target.value)}
+                        value={delivery.address}
+                        onChange={(e) => onChange({ address: e.target.value })}
                     >   
                         <option value="">Выберите пункт выдачи</option>
                         {point.map(p => {
@@ -42,23 +32,23 @@ export default function DeliveryOptions({
                     </select>
                 </> :
 
-                delivery === "courier" ?
+                delivery.type === "courier" ?
                 <>
                     <p>Способ получений: курьер</p>
                     <p>Введите адрес</p>
                     <input 
                         type="text" 
                         placeholder="Введите адрес"
-                        value={address}
-                        onChange={(e) => handleSetAddress(e.target.value)}
+                        value={delivery.address}
+                        onChange={(e) => onChange({ address: e.target.value })}
                     >
                     </input>
                     <br></br>
                     <label>
                         <input 
                             type="checkbox" 
-                            checked={giftWrap}
-                            onChange={(e => handleSetGiftWrap(e.target.checked))} 
+                            checked={delivery.giftWrap}
+                            onChange={(e => onChange({ giftWrap: e.target.checked }))} 
                         />
                         Подарочная упаковка (+100 руб.)
                     </label>

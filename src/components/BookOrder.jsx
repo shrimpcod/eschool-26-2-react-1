@@ -1,4 +1,4 @@
-import { initialBooks } from "../utils/consts";
+import { initialBooks, initialDelivery, initialGift } from "../utils/consts";
 import { useState } from "react";
 import "../styles/bookOrder.css"
 import BookCard from "./BookCard";
@@ -8,11 +8,8 @@ import OrderSummary from "./OrderSummary";
 
 export default function BookOrder() {
     const [books, setBooks] = useState(initialBooks)
-    const [delivery, setDelivery] = useState(null)
-    const [address, setAddress] = useState("")
-    const [giftWrap, setGiftWrap] = useState(false)
-    const [isGift, setIsGift] = useState(false)
-    const [giftText, setGiftText] = useState("")
+    const [delivery, setDelivery] = useState(initialDelivery)
+    const [gift, setGift] = useState(initialGift)
 
     function handleChangeBook(id, patch) {
         setBooks(prevBooks => prevBooks.map(book => {
@@ -21,21 +18,20 @@ export default function BookOrder() {
         }))
     }
 
-    function handleSetDelivery(value) {
-        if (value !== delivery){
-            setDelivery(value)
-            setAddress("")
-            setGiftWrap(false)
-        }
+    function handleChangeDelivery(patch) {
+        setDelivery(prev => {
+            if ("type" in patch && patch.type !== prev.type) {
+                return {
+                    ...prev,
+                    address: "",
+                    giftWrap: false,
+                    ...patch
+                }
+            }
+
+            return {...prev, ...patch}
+        })
         
-    }
-
-    function handleSetAddress(value) {
-        setAddress(value)
-    }
-
-    function handleSetGiftWrap(value){
-        setGiftWrap(value)
     }
 
     function handleSetGift(value) {
@@ -56,7 +52,7 @@ export default function BookOrder() {
     const total = books.reduce((sum, book) => {
         const price = book.price + (book.cover === "hard" ? 200 : 0)
         return sum + price * book.qty
-    }, 0) + (giftWrap ? 100 : 0) 
+    }, 0) + (delivery.giftWrap ? 100 : 0) 
 
 
 
@@ -68,28 +64,21 @@ export default function BookOrder() {
                         key={book.id}
                         book={book}
                         onChange={(patch) => handleChangeBook(book.id, patch)}
-                        handleChangeType={handleChangeType}
-                        handleChangeCover={handleChangeCover}
                     />
                 )
             })}
             <DeliveryOptions 
-                books={books}
                 delivery={delivery}
-                giftWrap={giftWrap}
-                address={address}
-                handleSetAddress={handleSetAddress}
-                handleSetGiftWrap={handleSetGiftWrap}
-                handleSetDelivery={handleSetDelivery}
+                onChange={(patch) => handleChangeDelivery(patch)}
             />
             <GiftSection 
-                isGift={isGift}
-                giftText={giftText}
+                isGift={delivery.isGift}
+                giftText={gift.giftText}
                 handleSetGift={handleSetGift}
                 handleSetGiftText={handleSetGiftText}
             />
             <OrderSummary 
-                giftText={giftText}
+                giftText={gift.giftText}
                 booksCount={booksCount}
                 total={total}
             />
