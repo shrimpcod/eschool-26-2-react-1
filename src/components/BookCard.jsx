@@ -1,6 +1,6 @@
 import "../styles/bookCard.css"
 
-export default function BookCard({ book, onChange, handleChangeType, handleChangeCover }) {
+export default function BookCard({ book, onChange}) {
     const finalPrice = book.price + (book.cover === "hard" ? 200 : 0)
 
     return(
@@ -21,12 +21,15 @@ export default function BookCard({ book, onChange, handleChangeType, handleChang
             </div>
             
             <div className="book-card-buttons">
-                <button onClick = {() => handleChangeType(book.id)}>
+                <button onClick = {() => onChange({
+                    type: book.type === "paper" ? "ebook" : "paper",
+                    cover: "soft"
+                })}>
                     Тип книги: {book.type === "paper" ? "бумажная" : " электронная"}
                 </button>
                 {book.type === "paper" ? 
                     <>
-                        <button onClick={() => handleChangeCover(book.id)}>
+                        <button onClick={() => onChange({ cover: book.cover === "hard" ? "soft" : "hard"})}>
                             Тип обложки: {book.cover === "soft" ? "мягкая" : "жесткая" }
                         </button> 
                         {

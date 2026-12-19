@@ -21,60 +21,6 @@ export default function BookOrder() {
         }))
     }
 
-    function handleChangeQty(id, type) {
-        setBooks(prevBooks => {
-            return prevBooks.map(book => {
-                if (book.id !== id) return book;
-                
-                if (type === "minus" && book.qty > 0) {
-                    return {...book, qty: book.qty - 1}
-                } 
-
-                if (type === "plus") {
-                    return {...book, qty: book.qty + 1}
-                }
-
-                return book
-            })
-        })
-    }
-
-    function handleChangeType(id) {
-        setBooks(prevBooks => {
-            return prevBooks.map(book => {
-                if (book.id !== id) return book;
-
-                if (book.type === "paper") {
-                    return {...book, type: "ebook", cover: null}
-                }
-
-                if (book.type === "ebook") {
-                    return {...book, type: "paper", cover: "soft"}
-                }
-
-                return book
-            })
-        })
-    } 
-
-    function handleChangeCover(id) {
-        setBooks(prevBooks => {
-            return prevBooks.map(book => {
-                if (book.id !== id) return book;
-
-                if (book.cover === "soft") {
-                    return {...book, cover: "hard",}
-                }
-
-                if (book.cover === "hard") {
-                    return {...book, cover: "soft"}
-                }
-
-                return book
-            })
-        })
-    }
-
     function handleSetDelivery(value) {
         if (value !== delivery){
             setDelivery(value)
@@ -122,7 +68,6 @@ export default function BookOrder() {
                         key={book.id}
                         book={book}
                         onChange={(patch) => handleChangeBook(book.id, patch)}
-                        handleChangeQty={handleChangeQty}
                         handleChangeType={handleChangeType}
                         handleChangeCover={handleChangeCover}
                     />
