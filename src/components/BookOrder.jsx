@@ -12,7 +12,7 @@ export default function BookOrder() {
     const [gift, setGift] = useState(initialGift)
 
     function handleChangeBook(id, patch) {
-        setBooks(prevBooks => prevBooks.map(book => {
+        setBooks(prev => prev.map(book => {
             if (book.id !== id ) return book
             return {...book, ...patch}
         }))
@@ -34,15 +34,18 @@ export default function BookOrder() {
         
     }
 
-    function handleSetGift(value) {
-        setIsGift(value)
-        if (!value) {
-            setGiftText("")
-        }
-    }
-
-    function handleSetGiftText(value) {
-        setGiftText(value)
+    function handleChangeGift(patch) {
+        setGift(prev => {
+            if ("isGift" in patch && patch.isGift === false) {
+                return {
+                    ...prev,
+                    giftText: "",
+                    ...patch
+                }
+            }
+            
+            return {...prev, ...patch}
+        })
     }
 
     const booksCount = books.reduce((sum, book) => {
@@ -53,8 +56,6 @@ export default function BookOrder() {
         const price = book.price + (book.cover === "hard" ? 200 : 0)
         return sum + price * book.qty
     }, 0) + (delivery.giftWrap ? 100 : 0) 
-
-
 
     return(
         <div className="book-order">
@@ -72,10 +73,8 @@ export default function BookOrder() {
                 onChange={(patch) => handleChangeDelivery(patch)}
             />
             <GiftSection 
-                isGift={delivery.isGift}
-                giftText={gift.giftText}
-                handleSetGift={handleSetGift}
-                handleSetGiftText={handleSetGiftText}
+                gift={gift}
+                onChange={(patch) => handleChangeGift(patch)}
             />
             <OrderSummary 
                 giftText={gift.giftText}
