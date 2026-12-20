@@ -1,7 +1,3 @@
-const namesList = [
-    "Женя", "Вася", "Саша", "Маша", "Марина" 
-];
-
 const point = [
   {id: 1, address: "ул. Широтная 93"}, 
   {id: 2, address: "ул. Пермякова 56"},
@@ -26,7 +22,6 @@ const initialGift = {
 }
 
 export {
-  namesList,
   point,
   initialBooks,
   initialDelivery, 
