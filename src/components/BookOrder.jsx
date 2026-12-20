@@ -10,8 +10,10 @@ export default function BookOrder() {
     const [books, setBooks] = useState(initialBooks)
     const [delivery, setDelivery] = useState(initialDelivery)
     const [gift, setGift] = useState(initialGift)
+    const [sent, setSent] = useState(false)
 
     function handleChangeBook(id, patch) {
+        setSent(false)
         setBooks(prev => prev.map(book => {
             if (book.id !== id ) return book
             return {...book, ...patch}
@@ -19,6 +21,7 @@ export default function BookOrder() {
     }
 
     function handleChangeDelivery(patch) {
+        setSent(false)
         setDelivery(prev => {
             if ("type" in patch && patch.type !== prev.type) {
                 return {
@@ -31,10 +34,10 @@ export default function BookOrder() {
 
             return {...prev, ...patch}
         })
-        
     }
 
     function handleChangeGift(patch) {
+        setSent(false)
         setGift(prev => {
             if ("isGift" in patch && patch.isGift === false) {
                 return {
@@ -48,10 +51,15 @@ export default function BookOrder() {
         })
     }
 
+    function handleSubmitOrder() {
+        setSent(true)
+    }
+
     function handleResetOrder() {
         setBooks(initialBooks)
         setDelivery(initialDelivery)
         setGift(initialGift)
+        setSent(false)
     }
 
     const booksCount = books.reduce((sum, book) => {
@@ -62,6 +70,14 @@ export default function BookOrder() {
         const price = book.price + (book.cover === "hard" ? 200 : 0)
         return sum + price * book.qty
     }, 0) + (delivery.giftWrap ? 100 : 0) 
+
+    const order = sent ? {
+        books: books.filter(book => book.qty > 0),
+        delivery,
+        gift,
+        booksCount,
+        total
+    } : null
 
     return(
         <div className="book-order">
@@ -87,6 +103,9 @@ export default function BookOrder() {
                 booksCount={booksCount}
                 total={total}
                 onReset={handleResetOrder}
+                onSent={handleSubmitOrder}
+                isSent={sent}
+                order={order}
             />
         </div>
     )

@@ -157,7 +157,7 @@
     display: none;
 }
 
-.order-summary > div {
+.order-summary > div:has(> button) {
     grid-column: 2;
     grid-row: 1 / 4;
     align-self: center;
@@ -172,7 +172,7 @@
     color: white;
 }
 
-.order-summary button:first-child:hover {
+.order-summary button:first-child:enabled:hover {
     background: #0c5042;
 }
 
@@ -186,7 +186,7 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .order-summary > div {
+    .order-summary > div:has(> button) {
         grid-area: auto;
         margin-top: 12px;
         flex-wrap: wrap;
@@ -194,5 +194,55 @@
 
     .order-summary button {
         flex: 1 1 140px;
+    }
+}
+
+.order-summary > div:has(> pre) {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-top: 16px;
+    background: #f5faf8;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.order-summary h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 11px 11px 0 0;
+    background: #e2f4ed;
+    color: #0c5042;
+    font: 650 17px/1.35 "Segoe UI", sans-serif;
+}
+
+.order-summary h2::before {
+    content: "✓";
+    flex: none;
+    width: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+}
+
+.order-summary pre {
+    margin: 0;
+    padding: 16px;
+    max-height: min(390px, 55vh);
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 14px/1.55 Consolas, monospace;
+    scrollbar-color: #93b7ab transparent;
+}
+
+@media (max-width: 480px) {
+    .order-summary pre {
+        padding: 10px;
+        font-size: 13px;
     }
 }

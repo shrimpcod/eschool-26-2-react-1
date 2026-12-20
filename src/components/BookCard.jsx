@@ -23,7 +23,7 @@ export default function BookCard({ book, onChange}) {
             <div className="book-card-buttons">
                 <button onClick = {() => onChange({
                     type: book.type === "paper" ? "ebook" : "paper",
-                    cover: book.type === "paper" ? "soft" : null
+                    cover: book.type === "paper" ? null : "soft"
                 })}>
                     Тип книги: {book.type === "paper" ? "бумажная" : " электронная"}
                 </button>

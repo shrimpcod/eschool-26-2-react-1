@@ -1,4 +1,4 @@
-export default function OrderSummary({ giftText, booksCount, total, onReset }) {
+export default function OrderSummary({ giftText, booksCount, total, onReset, onSent, isSent, order }) {
     return(
         <div className="order-summary">
             <p>Оформить заказ</p>
@@ -16,6 +16,7 @@ export default function OrderSummary({ giftText, booksCount, total, onReset }) {
             <div>
                 <button
                     disabled={booksCount === 0}
+                    onClick={onSent}
                 >
                     Заказать
                 </button>
@@ -25,6 +26,13 @@ export default function OrderSummary({ giftText, booksCount, total, onReset }) {
                     Сбросить
                 </button>
             </div>
+
+            {isSent && (
+                <div>
+                    <h2>Заказ успешно отправлен!</h2>
+                    <pre>{JSON.stringify(order, null, 2)}</pre>
+                </div>
+            )}
         </div>
     )
 }
