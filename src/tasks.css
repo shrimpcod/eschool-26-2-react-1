@@ -1,0 +1,40 @@
+.task-title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 1120px;
+    margin: 32px auto 16px;
+    font: 700 clamp(24px, 3vw, 32px)/1.2 "Segoe UI", sans-serif;
+    letter-spacing: -0.03em;
+    color: #20233b;
+}
+
+.task-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.16;
+}
+
+.task-books .task-title {
+    color: #136857;
+    margin-top: 44px;
+}
+
+.task-title + .space-grid,
+.task-title + .book-order {
+    margin-top: 0;
+}
+
+@media (max-width: 840px) {
+    .task-books .task-title {
+        max-width: 540px;
+    }
+}
+
+@media (max-width: 560px) {
+    .task-cards .task-title {
+        margin-inline: 6px;
+    }
+}

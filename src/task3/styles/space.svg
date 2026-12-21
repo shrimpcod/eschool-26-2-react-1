@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="594" viewBox="0 0 96 594">
+  <defs>
+    <g id="stars" fill="#343850">
+      <path d="M12 9l2 6 5 2-5 2-2 6-2-6-5-2 5-2zM85 41l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+      <circle cx="18" cy="51" r="1.7"/><circle cx="80" cy="12" r="1.5"/>
+    </g>
+    <clipPath id="disc"><circle cx="48" cy="33" r="24"/></clipPath>
+    <radialGradient id="shade" cx=".28" cy=".2" r=".8">
+      <stop stop-color="white" stop-opacity=".42"/>
+      <stop offset=".65" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="#251955" stop-opacity=".24"/>
+    </radialGradient>
+    <circle id="light" cx="48" cy="33" r="24" fill="url(#shade)"/>
+  </defs>
+  <g>
+    <use href="#stars"/>
+    <circle cx="48" cy="33" r="26" fill="none" stroke="#ef9419" stroke-width="8" stroke-dasharray="3 7.21"/>
+    <circle cx="48" cy="33" r="19" fill="#ffb528"/>
+    <path d="M34 34q12 11 30-7a16 16 0 0 1-30 7" fill="#f98329"/>
+  </g>
+  <g transform="translate(0 66)">
+    <use href="#stars"/>
+    <g clip-path="url(#disc)">
+      <circle cx="48" cy="33" r="24" fill="#ffddaa"/>
+      <path d="M21 11Q43 25 78 22M20 30Q46 42 79 39M20 45Q45 57 78 54" fill="none" stroke="#c76a40" stroke-width="7"/>
+      <path d="M20 21Q43 34 78 30" fill="none" stroke="#e69859" stroke-width="4"/>
+      <ellipse cx="52" cy="39" rx="8" ry="4" fill="#af422a" stroke="#ffe0ad" stroke-width="2"/>
+      <use href="#light"/>
+    </g>
+  </g>
+  <g transform="translate(0 132)">
+    <use href="#stars"/>
+    <g transform="rotate(-24 48 33)" fill="none" stroke="#7754ce" stroke-width="2">
+      <ellipse cx="48" cy="33" rx="36" ry="10"/>
+      <ellipse cx="48" cy="33" rx="25" ry="6"/>
+      <path d="M48 1v64" stroke-width="4"/>
+      <circle cx="48" cy="33" r="14" fill="#a78bff"/>
+      <circle cx="48" cy="33" r="8" fill="white" stroke="none"/>
+    </g>
+  </g>
+  <g transform="translate(0 198)">
+    <use href="#stars"/>
+    <circle cx="48" cy="33" r="24" fill="#ee6043"/>
+    <path d="M29 22q16-10 30 1l-9 5-2 8-11-3zM39 44l12-5 11 6-15 7z" fill="#b93732"/>
+    <path d="M36 13q12-8 25 0l-7 4-9-3z" fill="#ffe1ce"/>
+    <use href="#light"/>
+  </g>
+  <g transform="translate(0 264)">
+    <use href="#stars"/>
+    <circle cx="48" cy="33" r="24" fill="#b3bfda"/>
+    <g fill="#7f8eae"><circle cx="37" cy="26" r="6"/><circle cx="56" cy="41" r="8"/><circle cx="57" cy="20" r="3"/><circle cx="37" cy="43" r="3"/></g>
+    <use href="#light"/>
+  </g>
+  <g transform="translate(0 330)">
+    <use href="#stars"/>
+    <g transform="rotate(-18 48 33)">
+      <ellipse cx="48" cy="33" rx="40" ry="9" stroke="#ab4b89" stroke-width="5" fill="none"/>
+      <circle cx="48" cy="33" r="24" fill="#ed87ad"/>
+      <use href="#light"/>
+      <path d="M8 33a40 9 0 0 0 80 0" fill="none" stroke="#ab4b89" stroke-width="5"/>
+    </g>
+  </g>
+  <g transform="translate(0 396)">
+    <use href="#stars"/>
+    <circle cx="48" cy="33" r="24" fill="#3281d9"/>
+    <path d="M25 29l8-12 11-7 9 6-4 6-10 2-1 6-7 3zM37 33l15 5-1 6-10 10-2-10-6-6zM68 20l-14 3-2 7 11 3 3 10 5-8z" fill="#60cf92"/>
+    <use href="#light"/>
+  </g>
+  <g transform="translate(0 462)">
+    <use href="#stars"/>
+    <circle cx="48" cy="33" r="24" fill="#ebaa52"/>
+    <path clip-path="url(#disc)" d="M20 28Q57 30 66 8M23 41Q59 37 74 20M34 53Q62 47 74 37" fill="none" stroke="#ffe299" stroke-width="7"/>
+    <use href="#light"/>
+  </g>
+  <g transform="translate(0 528)">
+    <use href="#stars"/>
+    <path d="M23 39Q48 14 92 5L64 25 78 22 42 54z" fill="#139b9d"/>
+    <path d="M27 37L74 14 42 43z" fill="#83f7e7"/>
+    <circle cx="33" cy="43" r="14" fill="#17828d"/>
+    <circle cx="33" cy="43" r="9" fill="#eefffe"/>
+  </g>
+</svg>

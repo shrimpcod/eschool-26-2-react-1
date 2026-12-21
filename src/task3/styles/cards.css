@@ -1,0 +1,180 @@
+.card-search {
+    --ink: #20233b;
+    --purple: #5841b1;
+    max-width: 1120px;
+    margin: 28px auto 48px;
+    color: var(--ink);
+    font: 16px/1.5 "Segoe UI", sans-serif;
+}
+
+.search-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-bottom: 12px;
+}
+
+.search-heading h3 {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 24px);
+    letter-spacing: -0.02em;
+}
+
+.search-heading span {
+    color: #5c6079;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.search-controls {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 18px;
+    background: #f1effb;
+}
+
+.search-controls input,
+.search-controls button {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 20px;
+    background-color: white;
+    border: 1px solid #d9d5ed;
+    border-radius: 11px;
+    font: inherit;
+    color: var(--ink);
+}
+
+.search-controls input {
+    flex: 1;
+    padding-left: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236d6593' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 14px center;
+}
+
+.search-controls input::placeholder {
+    color: #6a6e84;
+}
+
+.search-controls button {
+    font-weight: 600;
+    color: var(--purple);
+    cursor: pointer;
+}
+
+.search-controls button:hover {
+    border-color: var(--purple);
+}
+
+.search-controls .search-submit {
+    background-color: var(--purple);
+    border-color: transparent;
+    color: white;
+}
+
+.search-controls .search-submit:hover {
+    background-color: #432e94;
+}
+
+.search-controls :focus-visible {
+    outline: 3px solid #7962d1;
+    outline-offset: 2px;
+}
+
+.search-empty {
+    padding: 44px 12px;
+    text-align: center;
+    color: #525675;
+    background: #faf9ff;
+    border: 1px dashed #cec7ea;
+    border-radius: 18px;
+}
+
+@media (max-width: 560px) {
+    .card-search {
+        margin: 20px 6px 36px;
+    }
+
+    .search-controls {
+        flex-wrap: wrap;
+    }
+
+    .search-controls input {
+        flex-basis: 100%;
+        padding-right: 8px;
+    }
+
+    .search-controls button {
+        flex: 1;
+        padding-inline: 8px;
+    }
+}
+
+.space-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1120px;
+    margin: 18px auto 0;
+    font: 16px/1.5 "Segoe UI", sans-serif;
+    color: #20233b;
+}
+
+.space-card {
+    padding: 18px 24px 24px;
+    border-radius: 20px;
+    background-image: linear-gradient(135deg, #ffffff50, transparent 75%);
+    box-shadow: inset 0 0 0 1px #2327440a;
+    overflow-wrap: anywhere;
+}
+
+.space-card-art {
+    height: 66px;
+    background: url("./space.svg") no-repeat right top / 96px 900%;
+    font: 600 14px/2 Consolas, monospace;
+    letter-spacing: 0.1em;
+    color: #505169;
+}
+
+.space-card h2 {
+    margin: 8px 0 6px;
+    font-size: clamp(21px, 2vw, 25px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.space-card p {
+    margin: 0;
+    color: #34384e;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .space-card {
+        transition: transform 180ms, box-shadow 180ms;
+    }
+
+    .space-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px #22274614;
+    }
+}
+
+@media (max-width: 900px) {
+    .space-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .space-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 14px;
+    }
+}
