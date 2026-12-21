@@ -4,6 +4,7 @@ import CardsUncontrolled from './task3/components/CardsUncontrolled'
 import Container from './task1/components/Container'
 import Header from './task1/components/Header'
 import BookOrder from './task2/components/BookOrder'
+import Timer from "./task4/components/Timer"
 
 export default function App() {
   return (
@@ -22,7 +23,10 @@ export default function App() {
         <CardsControlled />
         <CardsUncontrolled />
       </section>
-
+      <section className="task-timer">
+        <h2 className="task-title">Задание 4</h2>
+        <Timer />
+      </section>
     </>
   )
 }
