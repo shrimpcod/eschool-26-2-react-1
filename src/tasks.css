@@ -1,0 +1,105 @@
+.task-title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 1120px;
+    margin: 32px auto 16px;
+    font: 700 clamp(24px, 3vw, 32px)/1.2 "Segoe UI", sans-serif;
+    letter-spacing: -0.03em;
+    color: #20233b;
+}
+
+.task-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.16;
+}
+
+.task-books .task-title {
+    color: #136857;
+    margin-top: 44px;
+}
+
+.task-title + .space-grid,
+.task-title + .book-order {
+    margin-top: 0;
+}
+
+@media (max-width: 840px) {
+    .task-books .task-title {
+        max-width: 540px;
+    }
+}
+
+@media (max-width: 560px) {
+    .task-cards .task-title {
+        margin-inline: 6px;
+    }
+}
+
+.task-timer {
+    max-width: 1120px;
+    margin: 0 auto 48px;
+}
+
+.task-timer > div {
+    max-width: 520px;
+    margin-inline: auto;
+    box-sizing: border-box;
+    background: #f1effb;
+    color: #20233b;
+}
+
+.task-timer > div:first-of-type {
+    padding: 26px 12px 20px;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+    font: 700 clamp(46px, 9vw, 72px)/1.1 Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.task-timer > div:last-of-type {
+    display: flex;
+    gap: 10px;
+    padding: 0 clamp(12px, 4vw, 28px) 24px;
+    border-radius: 0 0 20px 20px;
+}
+
+.task-timer button {
+    flex: 1;
+    min-height: 52px;
+    padding: 10px 6px;
+    border: 1px solid #d5cfed;
+    border-radius: 12px;
+    background: #fff;
+    color: #49359b;
+    font: 650 18px/1.2 "Segoe UI", sans-serif;
+    cursor: pointer;
+}
+
+.task-timer button:first-child:nth-last-child(2) {
+    background: #136857;
+    border-color: transparent;
+    color: white;
+}
+
+.task-timer button:nth-child(2):nth-last-child(2) {
+    background: #bd354b;
+    border-color: transparent;
+    color: white;
+}
+
+.task-timer button:hover {
+    filter: brightness(0.94);
+}
+
+.task-timer button:active {
+    transform: translateY(1px);
+}
+
+.task-timer button:focus-visible {
+    outline: 3px solid #5841b1;
+    outline-offset: 3px;
+}

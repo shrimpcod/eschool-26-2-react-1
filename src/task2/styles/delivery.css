@@ -1,0 +1,64 @@
+.delivery {
+    grid-column: 1 / -1;
+}
+
+.delivery > p:first-child {
+    margin-bottom: 14px;
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.delivery > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.delivery button:last-child {
+    color: var(--muted);
+    border-color: transparent;
+}
+
+.delivery:has(select) button:first-child,
+.delivery:has(input[type="text"]) button:nth-child(2) {
+    background: #e2f4ed;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.delivery > div + p {
+    margin: 10px 0 18px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.delivery select, .delivery input[type="text"] {
+    width: min(100%, 460px);
+    margin-top: 6px;
+}
+
+.delivery select, .delivery input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.delivery input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.delivery label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    min-height: 44px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.delivery label:hover {
+    color: var(--accent);
+}
