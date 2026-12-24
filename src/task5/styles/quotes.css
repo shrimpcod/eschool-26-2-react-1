@@ -1,0 +1,193 @@
+.quotes {
+    max-width: 1120px;
+    margin: 0 auto 48px;
+    font: 16px/1.5 "Segoe UI", sans-serif;
+    color: #24213e;
+}
+
+.quotes-controls,
+.quotes-controls label,
+.quotes-controls button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quotes-controls {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.quotes-controls select,
+.quotes-controls button {
+    min-height: 46px;
+    border-radius: 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.quotes-controls select {
+    min-width: 200px;
+    padding: 8px 14px;
+    background: white;
+    color: inherit;
+    border: 1px solid #ccc6e5;
+}
+
+.quotes-controls select:hover {
+    border-color: #5841b1;
+}
+
+.quotes-controls button {
+    justify-content: center;
+    border: 0;
+    padding: 10px 20px;
+    background: #5841b1;
+    color: white;
+}
+
+.quotes-controls button:hover {
+    background: #432e94;
+}
+
+.quotes-controls :focus-visible {
+    outline: 3px solid #826bdf;
+    outline-offset: 3px;
+}
+
+.quote-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 22px;
+    background: linear-gradient(115deg, #f3f0ff, #e8e4ff 65%, #dceaff);
+    overflow-wrap: anywhere;
+}
+
+.quote-card::before {
+    content: "“";
+    display: block;
+    height: 46px;
+    color: #6751bf;
+    font: bold 94px/1 Georgia, serif;
+}
+
+.quote-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -190px;
+    bottom: -240px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 17px, #6251bd25 18px 19px);
+}
+
+.quote-card blockquote {
+    max-width: 53ch;
+    margin: 0;
+    font: clamp(22px, 2.4vw, 32px)/1.4 Georgia, serif;
+    text-wrap: pretty;
+}
+
+.quote-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    color: #503c97;
+    font-weight: 600;
+}
+
+.quote-card figcaption::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: currentColor;
+}
+
+.quotes-error {
+    padding: 18px;
+    border-radius: 12px;
+    background: #fff0ef;
+    color: #982c3e;
+}
+
+@media (max-width: 600px) {
+    .quotes-controls label, .quotes-controls button {
+        width: 100%;
+    }
+
+    .quotes-controls select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .quote-card::after {
+        opacity: 0.4;
+    }
+}
+
+.quote-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.quote-categories li {
+    padding: 4px 12px;
+    border: 1px solid #6751bf30;
+    border-radius: 20px;
+    background: #ffffffa6;
+    color: #503c97;
+    font: 600 14px/1.5 "Segoe UI", sans-serif;
+}
+
+.quote-categories li::before {
+    content: "#";
+    color: #8068ca;
+    margin-right: 2px;
+}
+
+.quotes-loading {
+    min-height: 230px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
+}
+
+.quotes-loading::before {
+    content: "";
+    width: 36px;
+    height: 36px;
+    border: 4px solid #6751bf30;
+    border-top-color: #5841b1;
+    border-radius: 50%;
+}
+
+.quotes-loading p {
+    margin: 0;
+    color: #503c97;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .quotes-loading::before {
+        animation: quote-spin 850ms linear infinite;
+    }
+}
+
+@keyframes quote-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

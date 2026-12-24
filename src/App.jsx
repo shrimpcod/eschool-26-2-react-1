@@ -5,6 +5,7 @@ import Container from './task1/components/Container'
 import Header from './task1/components/Header'
 import BookOrder from './task2/components/BookOrder'
 import Timer from "./task4/components/Timer"
+import Quotes from './task5/components/Quotes'
 
 export default function App() {
   return (
@@ -26,6 +27,10 @@ export default function App() {
       <section className="task-timer">
         <h2 className="task-title">Задание 4</h2>
         <Timer />
+      </section>
+      <section className="task-qiotes">
+        <h2 className="task-title">Задание 5</h2>
+        <Quotes />
       </section>
     </>
   )
